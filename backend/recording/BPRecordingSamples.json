@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "intervalSeconds": 5,
+  "samples": [
+    {"systolic": 118, "diastolic": 76, "pulse": 72},
+    {"systolic": 148, "diastolic": 92, "pulse": 81},
+    {"systolic": 124, "diastolic": 76, "pulse": 74},
+    {"systolic": 86, "diastolic": 56, "pulse": 69},
+    {"systolic": 116, "diastolic": 72, "pulse": 73}
+  ]
+}

@@ -1,0 +1,13 @@
+completion-tests
+ℹ pass 15
+✔ Test run with 57 tests in 7 suites passed after 1.128 seconds.
+Test Case '-[WatchThePressureUITests.ApplicationAcceptanceTests testAccountToMeasurementRestartAndSecondAccount]' passed (138.192 seconds).
+Test Case '-[WatchThePressureUITests.ApplicationAcceptanceTests testPasswordFirstSignup]' failed (27.370 seconds).
+Test Case '-[WatchThePressureUITests.VisualAcceptanceTests testLoginAndVisualPresentation]' passed (22.140 seconds).
+** TEST FAILED **
+accessible-final-tests
+ℹ pass 15
+Test Case '-[WatchThePressureUITests.VisualAcceptanceTests testLoginAndVisualPresentation]' passed (58.064 seconds).
+** TEST SUCCEEDED **
+Debug generic physical-iOS build: SUCCEEDED
+Release generic physical-iOS build: SUCCEEDED

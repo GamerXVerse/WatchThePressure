@@ -1,0 +1,1785 @@
+{
+  "source_columns": [
+    "conversations",
+    "age",
+    "systolic",
+    "diastolic",
+    "pulse",
+    "stage",
+    "comment"
+  ],
+  "source_hashes": {
+    "train-00000-of-00001.parquet": "8c40e96ecb281d79261fef7c41f1b306a9e2ad3cc27d4943f0506bd169cfe1b0",
+    "validation-00000-of-00001.parquet": "114529918e116a9cfc26eeb81551de3f7d60fd50d25f802cc55ac27a9d3f2859"
+  },
+  "raw_rows": [
+    4328,
+    1082
+  ],
+  "raw_identical_full_rows_across_files": 0,
+  "validation_rows_repeating_all_features": 1072,
+  "validation_rows_repeating_pressure_pair": 1082,
+  "validation_complete_pressure_pairs": 1045,
+  "distinct_numeric_inputs": 1082,
+  "complete_pressure_pairs_with_conflicting_raw_stages": 2,
+  "source_label_filter_excluded_among_otherwise_eligible": {},
+  "excluded_in_training_pipeline": {
+    "invalid_or_pediatric_source_stage": 41,
+    "missing_age_or_under_18": 6
+  },
+  "original_split_eligible_cases": {
+    "train": 1034,
+    "validation": 700
+  },
+  "original_split_after_per_file_dedup": {
+    "n": 700,
+    "correct": 700,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        357,
+        0,
+        0
+      ],
+      [
+        0,
+        300,
+        0
+      ],
+      [
+        0,
+        0,
+        43
+      ]
+    ]
+  },
+  "original_split_unseen_numeric_tuples_only": {
+    "n": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "balanced_accuracy": null,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "original_split_unseen_pressure_pair_cases": 0,
+  "pair_disjoint_test_cases_with_train_pair_within_1mmHg_on_both_axes": 852,
+  "pair_disjoint_test_cases_with_train_pair_within_2mmHg_on_both_axes": 958,
+  "experiments": {
+    "grouped_all_features": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1035,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            0,
+            441,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              89,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_pressure_only": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1035,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            0,
+            441,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              89,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_age_pulse_only": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 484,
+        "accuracy": 0.4676328502415459,
+        "balanced_accuracy": 0.3208136301115428,
+        "confusion_matrix": [
+          [
+            365,
+            162,
+            0
+          ],
+          [
+            322,
+            119,
+            0
+          ],
+          [
+            49,
+            18,
+            0
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 90,
+          "accuracy": 0.43478260869565216,
+          "balanced_accuracy": 0.30043290043290044,
+          "confusion_matrix": [
+            [
+              66,
+              39,
+              0
+            ],
+            [
+              64,
+              24,
+              0
+            ],
+            [
+              7,
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 95,
+          "accuracy": 0.45893719806763283,
+          "balanced_accuracy": 0.3130016051364366,
+          "confusion_matrix": [
+            [
+              75,
+              30,
+              0
+            ],
+            [
+              69,
+              20,
+              0
+            ],
+            [
+              10,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 96,
+          "accuracy": 0.463768115942029,
+          "balanced_accuracy": 0.32316017316017315,
+          "confusion_matrix": [
+            [
+              66,
+              39,
+              0
+            ],
+            [
+              58,
+              30,
+              0
+            ],
+            [
+              13,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 107,
+          "accuracy": 0.5169082125603864,
+          "balanced_accuracy": 0.35448827901658087,
+          "confusion_matrix": [
+            [
+              79,
+              27,
+              0
+            ],
+            [
+              60,
+              28,
+              0
+            ],
+            [
+              8,
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 96,
+          "accuracy": 0.463768115942029,
+          "balanced_accuracy": 0.3128216123499142,
+          "confusion_matrix": [
+            [
+              79,
+              27,
+              0
+            ],
+            [
+              71,
+              17,
+              0
+            ],
+            [
+              11,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_systolic_only": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1012,
+        "accuracy": 0.9777777777777777,
+        "balanced_accuracy": 0.9488611364943987,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            15,
+            426,
+            0
+          ],
+          [
+            5,
+            3,
+            59
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 204,
+          "accuracy": 0.9855072463768116,
+          "balanced_accuracy": 0.9686147186147186,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              2,
+              86,
+              0
+            ],
+            [
+              1,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 201,
+          "accuracy": 0.9710144927536232,
+          "balanced_accuracy": 0.933736675309709,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              4,
+              85,
+              0
+            ],
+            [
+              1,
+              1,
+              11
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 201,
+          "accuracy": 0.9710144927536232,
+          "balanced_accuracy": 0.9572510822510824,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              5,
+              83,
+              0
+            ],
+            [
+              1,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 203,
+          "accuracy": 0.9806763285024155,
+          "balanced_accuracy": 0.9192890442890443,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              1,
+              87,
+              0
+            ],
+            [
+              2,
+              1,
+              10
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 203,
+          "accuracy": 0.9806763285024155,
+          "balanced_accuracy": 0.9629953379953381,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              3,
+              85,
+              0
+            ],
+            [
+              0,
+              1,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_diastolic_only": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1026,
+        "accuracy": 0.991304347826087,
+        "balanced_accuracy": 0.9931972789115647,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            9,
+            432,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 205,
+          "accuracy": 0.9903381642512077,
+          "balanced_accuracy": 0.9924242424242425,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              2,
+              86,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 206,
+          "accuracy": 0.9951690821256038,
+          "balanced_accuracy": 0.99625468164794,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              1,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 206,
+          "accuracy": 0.9951690821256038,
+          "balanced_accuracy": 0.9962121212121212,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              1,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 204,
+          "accuracy": 0.9855072463768116,
+          "balanced_accuracy": 0.9886363636363636,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              3,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 205,
+          "accuracy": 0.9903381642512077,
+          "balanced_accuracy": 0.9924242424242425,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              2,
+              86,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_missing_pulse_only": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 527,
+        "accuracy": 0.5091787439613527,
+        "balanced_accuracy": 0.3333333333333333,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            441,
+            0,
+            0
+          ],
+          [
+            67,
+            0,
+            0
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 105,
+          "accuracy": 0.5072463768115942,
+          "balanced_accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              88,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 105,
+          "accuracy": 0.5072463768115942,
+          "balanced_accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              89,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 105,
+          "accuracy": 0.5072463768115942,
+          "balanced_accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              88,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 106,
+          "accuracy": 0.5120772946859904,
+          "balanced_accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              88,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 106,
+          "accuracy": 0.5120772946859904,
+          "balanced_accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              88,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_pressure_only_depth_3_tree": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1034,
+        "accuracy": 0.9990338164251208,
+        "balanced_accuracy": 0.999244142101285,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            1,
+            440,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              89,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 206,
+          "accuracy": 0.9951690821256038,
+          "balanced_accuracy": 0.9962121212121212,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              1,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_10mmHg_pressure_cells": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1035,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            0,
+            441,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 693,
+          "n": 342,
+          "correct": 342,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              111,
+              0,
+              0
+            ],
+            [
+              0,
+              217,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 862,
+          "n": 173,
+          "correct": 173,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              104,
+              0,
+              0
+            ],
+            [
+              0,
+              56,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 870,
+          "n": 165,
+          "correct": 165,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              95,
+              0,
+              0
+            ],
+            [
+              0,
+              56,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 858,
+          "n": 177,
+          "correct": 177,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              108,
+              0,
+              0
+            ],
+            [
+              0,
+              56,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 857,
+          "n": 178,
+          "correct": 178,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              109,
+              0,
+              0
+            ],
+            [
+              0,
+              56,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_systolic_values": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1034,
+        "accuracy": 0.9990338164251208,
+        "balanced_accuracy": 0.999244142101285,
+        "confusion_matrix": [
+          [
+            527,
+            0,
+            0
+          ],
+          [
+            1,
+            440,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 827,
+          "n": 208,
+          "correct": 207,
+          "accuracy": 0.9951923076923077,
+          "balanced_accuracy": 0.99625468164794,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              1,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 829,
+          "n": 206,
+          "correct": 206,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              104,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_diastolic_values": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 1018,
+        "accuracy": 0.9835748792270531,
+        "balanced_accuracy": 0.9891239649981856,
+        "confusion_matrix": [
+          [
+            511,
+            0,
+            16
+          ],
+          [
+            1,
+            440,
+            0
+          ],
+          [
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 829,
+          "n": 206,
+          "correct": 190,
+          "accuracy": 0.9223300970873787,
+          "balanced_accuracy": 0.9492063492063493,
+          "confusion_matrix": [
+            [
+              89,
+              0,
+              16
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 825,
+          "n": 210,
+          "correct": 210,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              109,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 829,
+          "n": 206,
+          "correct": 205,
+          "accuracy": 0.9951456310679612,
+          "balanced_accuracy": 0.9962121212121212,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              1,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 207,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              105,
+              0,
+              0
+            ],
+            [
+              0,
+              88,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "train": 829,
+          "n": 206,
+          "correct": 206,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              103,
+              0,
+              0
+            ],
+            [
+              0,
+              89,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    "held_out_boundary_bands": {
+      "aggregate": {
+        "n": 379,
+        "correct": 249,
+        "accuracy": 0.6569920844327177,
+        "balanced_accuracy": 0.7714584358091491,
+        "confusion_matrix": [
+          [
+            125,
+            0,
+            89
+          ],
+          [
+            40,
+            111,
+            1
+          ],
+          [
+            0,
+            0,
+            13
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 656,
+          "n": 379,
+          "correct": 249,
+          "accuracy": 0.6569920844327177,
+          "balanced_accuracy": 0.7714584358091491,
+          "confusion_matrix": [
+            [
+              125,
+              0,
+              89
+            ],
+            [
+              40,
+              111,
+              1
+            ],
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "grouped_shuffled_label_negative_control": {
+      "aggregate": {
+        "n": 1035,
+        "correct": 501,
+        "accuracy": 0.48405797101449277,
+        "balanced_accuracy": 0.3360068041553539,
+        "confusion_matrix": [
+          [
+            346,
+            177,
+            4
+          ],
+          [
+            286,
+            155,
+            0
+          ],
+          [
+            42,
+            25,
+            0
+          ]
+        ]
+      },
+      "folds": [
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 98,
+          "accuracy": 0.47342995169082125,
+          "balanced_accuracy": 0.3203560703560704,
+          "confusion_matrix": [
+            [
+              71,
+              40,
+              0
+            ],
+            [
+              57,
+              27,
+              0
+            ],
+            [
+              10,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 101,
+          "accuracy": 0.48792270531400966,
+          "balanced_accuracy": 0.34396145925272137,
+          "confusion_matrix": [
+            [
+              70,
+              33,
+              0
+            ],
+            [
+              57,
+              31,
+              0
+            ],
+            [
+              8,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 102,
+          "accuracy": 0.4927536231884058,
+          "balanced_accuracy": 0.341638608305275,
+          "confusion_matrix": [
+            [
+              72,
+              38,
+              0
+            ],
+            [
+              51,
+              30,
+              0
+            ],
+            [
+              7,
+              9,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 102,
+          "accuracy": 0.4927536231884058,
+          "balanced_accuracy": 0.3384615384615384,
+          "confusion_matrix": [
+            [
+              72,
+              30,
+              3
+            ],
+            [
+              61,
+              30,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train": 828,
+          "n": 207,
+          "correct": 98,
+          "accuracy": 0.47342995169082125,
+          "balanced_accuracy": 0.334630759520303,
+          "confusion_matrix": [
+            [
+              61,
+              36,
+              1
+            ],
+            [
+              60,
+              37,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "descriptive_post_hoc_pressure_rule": {
+    "n": 1035,
+    "correct": 1035,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        527,
+        0,
+        0
+      ],
+      [
+        0,
+        441,
+        0
+      ],
+      [
+        0,
+        0,
+        67
+      ]
+    ]
+  },
+  "descriptive_full_fit_depth_3_tree": "|--- diastolic <= 79.50\n|   |--- diastolic <= 59.50\n|   |   |--- class: 2\n|   |--- diastolic >  59.50\n|   |   |--- systolic <= 129.50\n|   |   |   |--- class: 0\n|   |   |--- systolic >  129.50\n|   |   |   |--- class: 1\n|--- diastolic >  79.50\n|   |--- class: 1\n",
+  "saved_model_split_counts_by_feature": {
+    "age": 0,
+    "systolic": 204,
+    "diastolic": 404,
+    "pulse": 0
+  },
+  "bundled_export_matches_saved_model": true,
+  "saved_model_sha256": "3c70663dc364cd98f4f102caa6547918aa5910a3717714ef6b54bf24e6af092e"
+}

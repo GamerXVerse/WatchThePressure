@@ -1,0 +1,101 @@
+{
+  "source": "Harvard Dataverse 10.7910/DVN/EA1SAP, Blood_Pressure.tab",
+  "source_sha256": "f397a3c7cdc92a21dc099821ed6158419d215682ba6b16d89bf16914d1ee60a4",
+  "xgboost_version": "3.4.1",
+  "valid_readings": 222,
+  "observed_days": 98,
+  "first_day": "2019-04-16",
+  "last_day": "2019-08-01",
+  "horizon_days": 5,
+  "eligible_windows": 82,
+  "target": "Paired daily median on exactly origin date + 5 days",
+  "features": [
+    "sbp_lag_0d",
+    "dbp_lag_0d",
+    "sbp_lag_1d",
+    "dbp_lag_1d",
+    "sbp_lag_2d",
+    "dbp_lag_2d",
+    "sbp_lag_3d",
+    "dbp_lag_3d",
+    "sbp_lag_7d",
+    "dbp_lag_7d",
+    "sbp_mean_7d",
+    "dbp_mean_7d",
+    "days_observed_7d"
+  ],
+  "parameters": {
+    "objective": "reg:squarederror",
+    "n_estimators": 50,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": 2
+  },
+  "development": [
+    {
+      "training_windows": 22,
+      "first_evaluation_day": "2019-05-30",
+      "last_evaluation_target": "2019-06-17",
+      "windows": 13,
+      "mae_mmHg": {
+        "xgboost": [
+          5.390401986929087,
+          7.36480478140024
+        ],
+        "persistence": [
+          4.423076923076923,
+          4.3076923076923075
+        ],
+        "trailing_mean_7d": [
+          3.608973576472356,
+          2.8305875338040867
+        ]
+      }
+    },
+    {
+      "training_windows": 34,
+      "first_evaluation_day": "2019-06-13",
+      "last_evaluation_target": "2019-06-21",
+      "windows": 4,
+      "mae_mmHg": {
+        "xgboost": [
+          1.7252082824707031,
+          4.47935676574707
+        ],
+        "persistence": [
+          5.375,
+          5.875
+        ],
+        "trailing_mean_7d": [
+          2.285717010498047,
+          3.0714282989501953
+        ]
+      }
+    }
+  ],
+  "test": {
+    "windows": 21,
+    "mae_mmHg": {
+      "xgboost": [
+        6.068284534272694,
+        6.701422555106027
+      ],
+      "persistence": [
+        6.357142857142857,
+        6.714285714285714
+      ],
+      "trailing_mean_7d": [
+        6.120635259719122,
+        6.439343407040551
+      ]
+    }
+  },
+  "demographics": "Not recorded; no demographics merged from unrelated participants",
+  "test_first_origin": "2019-06-29",
+  "last_training_target": "2019-06-21",
+  "first_holdout_history_date": "2019-06-22",
+  "final_train_windows": 49,
+  "purged_windows": 12
+}

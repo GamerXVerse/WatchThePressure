@@ -1,0 +1,6 @@
+.env*
+.secret*
+.vercel
+node_modules
+*.test.js
+index.js

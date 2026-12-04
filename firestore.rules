@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validProfile(d, uid) {
+      return d.keys().hasAll(['uid', 'firstName', 'age', 'sex', 'height', 'weight',
+                             'heightUnit', 'weightUnit', 'schemaVersion', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['uid', 'firstName', 'age', 'sex', 'height', 'weight',
+                            'heightUnit', 'weightUnit', 'schemaVersion', 'createdAt', 'updatedAt'])
+        && d.uid == uid && d.schemaVersion is int && d.schemaVersion == 1
+        && d.firstName is string && d.firstName.size() > 0 && d.firstName.size() <= 80
+        && !d.firstName.matches('^\\s.*|.*\\s$')
+        && d.firstName.matches('[^\\x00-\\x1F\\x7F]+')
+        && d.age is int && d.age >= 1 && d.age <= 130
+        && d.sex in ['female', 'male', 'intersex', 'preferNotToSay']
+        && d.height is number && d.height >= 30 && d.height <= 300
+        && d.weight is number && d.weight >= 1 && d.weight <= 700
+        && d.heightUnit == 'cm' && d.weightUnit == 'kg'
+        && d.createdAt is timestamp && d.updatedAt == request.time;
+    }
+    function validDevice(d, deviceId) {
+      return d.keys().hasAll(['deviceId', 'status', 'source', 'schemaVersion',
+                             'firmwareVersion', 'lastSeen', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['deviceId', 'status', 'source', 'schemaVersion',
+                            'firmwareVersion', 'lastSeen', 'createdAt', 'updatedAt'])
+        && d.deviceId == deviceId && deviceId.size() > 0 && deviceId.size() <= 128
+        && d.status in ['registered', 'inactive'] && d.source in ['simulated', 'physical']
+        && d.schemaVersion is int && d.schemaVersion == 1
+        && (d.firmwareVersion == null || (d.firmwareVersion is string
+            && d.firmwareVersion.size() > 0 && d.firmwareVersion.size() <= 100))
+        && (d.lastSeen == null || d.lastSeen is timestamp)
+        && d.createdAt is timestamp && d.updatedAt == request.time;
+    }
+    function validMetric(key, metric) {
+      let value = metric.get('value', null);
+      let unit = metric.get('unit', null);
+      return key is string && key.matches('[A-Za-z][A-Za-z0-9_]{0,63}')
+        && metric is map && metric.keys().hasOnly(['value', 'unit'])
+        && value is number && value - value == 0
+        && unit is string && unit.size() > 0 && unit.size() <= 32
+        && unit.matches('.*[^\\s].*');
+    }
+    function validMetricAt(d, i) {
+      return i >= d.metricKeys.size() || validMetric(d.metricKeys[i], d.metrics[d.metricKeys[i]]);
+    }
+    // Version 1 bounds fully validated arbitrary entries to the rules expression budget.
+    function validMeasurement(d, id, uid) {
+      return d.keys().hasAll(['measurementId', 'deviceId', 'timestamp', 'source',
+                             'signalQuality', 'metrics', 'metricKeys', 'schemaVersion', 'createdAt'])
+        && d.keys().hasOnly(['measurementId', 'deviceId', 'timestamp', 'source',
+                            'signalQuality', 'metrics', 'metricKeys', 'schemaVersion', 'createdAt'])
+        && d.measurementId == id && id.size() > 0 && id.size() <= 128
+        && d.deviceId is string && d.deviceId.size() > 0 && d.deviceId.size() <= 128
+        && d.deviceId.matches('[^/]+')
+        && d.timestamp is timestamp && d.createdAt == request.time
+        && d.schemaVersion is int && d.schemaVersion == 1
+        // Physical provenance is not verifiable by this prototype client.
+        && d.source == 'simulated'
+        && (d.signalQuality == null || d.signalQuality in ['unknown', 'acceptable', 'poor'])
+        && d.metrics is map && d.metrics.size() > 0 && d.metrics.size() <= 8
+        && d.metricKeys is list && d.metricKeys.size() == d.metrics.size()
+        && d.metricKeys.toSet() == d.metrics.keys().toSet()
+        && exists(/databases/$(database)/documents/users/$(uid))
+        && exists(/databases/$(database)/documents/users/$(uid)/devices/$(d.deviceId))
+        && get(/databases/$(database)/documents/users/$(uid)/devices/$(d.deviceId)).data.source == 'simulated'
+        && validMetricAt(d, 0) && validMetricAt(d, 1) && validMetricAt(d, 2) && validMetricAt(d, 3)
+        && validMetricAt(d, 4) && validMetricAt(d, 5) && validMetricAt(d, 6) && validMetricAt(d, 7)
+      ;
+    }
+    match /users/{uid} {
+      allow read: if owns(uid);
+      allow create: if owns(uid) && validProfile(request.resource.data, uid)
+                    && request.resource.data.createdAt == request.time;
+      allow update: if owns(uid) && validProfile(request.resource.data, uid)
+                    && request.resource.data.createdAt == resource.data.createdAt;
+      // Deletion/account cleanup needs a coordinated flow, not orphaned subcollections.
+      allow delete: if false;
+
+      match /devices/{deviceId} {
+        allow read: if owns(uid);
+        allow create: if owns(uid) && exists(/databases/$(database)/documents/users/$(uid))
+                      && validDevice(request.resource.data, deviceId)
+                      && request.resource.data.createdAt == request.time;
+        allow update: if owns(uid) && validDevice(request.resource.data, deviceId)
+                      && request.resource.data.createdAt == resource.data.createdAt
+                      && request.resource.data.source == resource.data.source;
+        allow delete: if owns(uid);
+      }
+      match /measurements/{measurementId} {
+        allow read: if owns(uid);
+        // Immutable observations. Idempotent retries read the existing record.
+        allow create: if owns(uid) && validMeasurement(request.resource.data, measurementId, uid);
+        allow update, delete: if false;
+      }
+      match /riskAssessments/{assessmentId} {
+        allow read: if owns(uid);
+        // Only a future trusted analytics backend may originate assessments.
+        allow write: if false;
+      }
+    }
+    // All unmatched paths, including arbitrary nested collections, are denied.
+  }
+}

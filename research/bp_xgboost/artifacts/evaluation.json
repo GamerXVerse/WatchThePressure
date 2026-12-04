@@ -1,0 +1,426 @@
+{
+  "intended_use": "Offline reproduction of dataset stage buckets only; not clinical.",
+  "features_in_order": [
+    "age",
+    "systolic",
+    "diastolic",
+    "pulse"
+  ],
+  "feature_units": [
+    "years",
+    "mmHg",
+    "mmHg",
+    "bpm"
+  ],
+  "classes_in_probability_order": [
+    "neither",
+    "high",
+    "low"
+  ],
+  "source_stage_mapping": {
+    "Normal": "neither",
+    "Elevated": "neither",
+    "Hypertension Stage 1": "high",
+    "Hypertension Stage 2": "high",
+    "Hypertensive Crisis": "high",
+    "Hypotension (Low BP)": "low",
+    "Invalid": null,
+    "Pediatric evaluation required": null
+  },
+  "inputs": [
+    {
+      "filename": "train-00000-of-00001.parquet",
+      "sha256": "8c40e96ecb281d79261fef7c41f1b306a9e2ad3cc27d4943f0506bd169cfe1b0"
+    },
+    {
+      "filename": "validation-00000-of-00001.parquet",
+      "sha256": "114529918e116a9cfc26eeb81551de3f7d60fd50d25f802cc55ac27a9d3f2859"
+    }
+  ],
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "duckdb": "2.0.0"
+  },
+  "unique_inputs_before_filtering": 1082,
+  "excluded": {
+    "invalid_or_pediatric_source_stage": 41,
+    "missing_age_or_under_18": 6
+  },
+  "eligible_cases": 1035,
+  "eligible_pressure_pairs": 752,
+  "class_counts": {
+    "neither": 527,
+    "high": 441,
+    "low": 67
+  },
+  "missing_pulse_eligible_cases": 102,
+  "parameters": {
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "eval_metric": "mlogloss",
+    "n_estimators": 120,
+    "max_depth": 3,
+    "learning_rate": 0.08,
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": 2
+  },
+  "evaluation": "Fixed-parameter five-fold CV grouped by exact pressure pair, not patient.",
+  "folds": [
+    {
+      "train_cases": 828,
+      "test_cases": 207,
+      "test_groups": 150,
+      "metrics": {
+        "accuracy": 1.0,
+        "multiclass_log_loss": 0.001877835379253113,
+        "by_class": {
+          "neither": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 105.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 88.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 14.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            105,
+            0,
+            0
+          ],
+          [
+            0,
+            88,
+            0
+          ],
+          [
+            0,
+            0,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "train_cases": 828,
+      "test_cases": 207,
+      "test_groups": 150,
+      "metrics": {
+        "accuracy": 1.0,
+        "multiclass_log_loss": 0.0019411251797814613,
+        "by_class": {
+          "neither": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 105.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 89.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 13.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            105,
+            0,
+            0
+          ],
+          [
+            0,
+            89,
+            0
+          ],
+          [
+            0,
+            0,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "train_cases": 828,
+      "test_cases": 207,
+      "test_groups": 150,
+      "metrics": {
+        "accuracy": 1.0,
+        "multiclass_log_loss": 0.0019037955338345681,
+        "by_class": {
+          "neither": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 105.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 88.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 14.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            105,
+            0,
+            0
+          ],
+          [
+            0,
+            88,
+            0
+          ],
+          [
+            0,
+            0,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "train_cases": 828,
+      "test_cases": 207,
+      "test_groups": 151,
+      "metrics": {
+        "accuracy": 1.0,
+        "multiclass_log_loss": 0.0019585375969854444,
+        "by_class": {
+          "neither": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 106.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 88.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 13.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            106,
+            0,
+            0
+          ],
+          [
+            0,
+            88,
+            0
+          ],
+          [
+            0,
+            0,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "train_cases": 828,
+      "test_cases": 207,
+      "test_groups": 151,
+      "metrics": {
+        "accuracy": 1.0,
+        "multiclass_log_loss": 0.001978490941751,
+        "by_class": {
+          "neither": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 106.0
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 88.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 13.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 207.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            106,
+            0,
+            0
+          ],
+          [
+            0,
+            88,
+            0
+          ],
+          [
+            0,
+            0,
+            13
+          ]
+        ]
+      }
+    }
+  ],
+  "out_of_fold": {
+    "accuracy": 1.0,
+    "multiclass_log_loss": 0.0019319569263211171,
+    "by_class": {
+      "neither": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 527.0
+      },
+      "high": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 441.0
+      },
+      "low": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 67.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1035.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1035.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        527,
+        0,
+        0
+      ],
+      [
+        0,
+        441,
+        0
+      ],
+      [
+        0,
+        0,
+        67
+      ]
+    ]
+  },
+  "fold_majority_baseline_accuracy": 0.5091787439613527,
+  "depth_3_tree_baseline_accuracy": 0.9990338164251208,
+  "model_sha256": "3c70663dc364cd98f4f102caa6547918aa5910a3717714ef6b54bf24e6af092e",
+  "reload_predictions_match": true
+}

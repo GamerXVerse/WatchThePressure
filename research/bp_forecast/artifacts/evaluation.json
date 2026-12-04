@@ -1,0 +1,91 @@
+{
+  "source": "VitalDB 1.0.0, Solar8000 arterial pressure, one surgical case",
+  "caseid": 1,
+  "xgboost_version": "3.4.1",
+  "tracks": {
+    "systolic": {
+      "id": "69128c2f14c14d5a74170946ea88e8d5d8ef0bfa",
+      "sha256": "5b14dcc2b621e1cc51273060712f042285212d6e9ecdcd98174eed4d504d96dc"
+    },
+    "diastolic": {
+      "id": "22f7c87e40887e437db5e0f6bde5e3df254d79f5",
+      "sha256": "4d185b54d960bddb8856fdcf17a8614fc34ef3bf369ce04a7545023e6f2841fa"
+    }
+  },
+  "feature_order": "6 systolic/diastolic pairs oldest first, then age, height_cm, weight_kg",
+  "cadence_seconds": 10,
+  "horizon_seconds": 60,
+  "eligible_windows": 960,
+  "first_test_origin_seconds": 8260,
+  "final_train_windows": 709,
+  "test": {
+    "samples": 240,
+    "model_mae_mmHg": [
+      13.557289981842041,
+      10.216572173436482
+    ],
+    "persistence_mae_mmHg": [
+      8.391666666666667,
+      4.754166666666666
+    ]
+  },
+  "expanding_development_folds": [
+    {
+      "train": 277,
+      "samples": 133,
+      "model_mae_mmHg": [
+        6.3225608768319725,
+        4.162650660464638
+      ],
+      "persistence_mae_mmHg": [
+        2.7706766917293235,
+        1.3721804511278195
+      ]
+    },
+    {
+      "train": 421,
+      "samples": 133,
+      "model_mae_mmHg": [
+        5.592450249463992,
+        3.2158541571825072
+      ],
+      "persistence_mae_mmHg": [
+        3.518796992481203,
+        1.699248120300752
+      ]
+    },
+    {
+      "train": 565,
+      "samples": 133,
+      "model_mae_mmHg": [
+        4.128366570723684,
+        1.8284793079347539
+      ],
+      "persistence_mae_mmHg": [
+        3.6240601503759398,
+        1.330827067669173
+      ]
+    }
+  ],
+  "demographic_split_counts": [
+    {
+      "12": 0,
+      "13": 0,
+      "14": 0
+    },
+    {
+      "12": 0,
+      "13": 0,
+      "14": 0
+    }
+  ],
+  "parameters": {
+    "objective": "reg:squarederror",
+    "n_estimators": 80,
+    "max_depth": 3,
+    "learning_rate": 0.06,
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": 2
+  }
+}
