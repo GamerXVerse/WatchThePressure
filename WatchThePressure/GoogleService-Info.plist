@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.yourteam.WatchThePressure</string>
+	<string>com.watchthepressure.app</string>
 	<key>PROJECT_ID</key>
 	<string>watchthepressure-149ae</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:27725853458:ios:c271b477d287117417b9cb</string>
+	<string>1:27725853458:ios:5c8e7da257261e0317b9cb</string>
 </dict>
 </plist>

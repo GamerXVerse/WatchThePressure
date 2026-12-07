@@ -6,7 +6,7 @@ and emulator tests, use `TASK2_DATA_ARCHITECTURE.md` and `ARCHITECTURE.md`.
 ## Supplied configuration
 
 - Firebase project: `watchthepressure-149ae`.
-- iOS bundle ID: `com.yourteam.WatchThePressure`.
+- iOS bundle ID: `com.watchthepressure.app`.
 - `WatchThePressure/GoogleService-Info.plist` exists and matches the target.
 - The Xcode filesystem-synchronized source group includes the plist as a resource.
 - SPM resolves Firebase iOS SDK 12.19.2. The target links FirebaseCore, FirebaseAuth,
@@ -47,6 +47,10 @@ xcodebuild -project WatchThePressure.xcodeproj -scheme WatchThePressure \
 ```
 
 Use an actually installed simulator name; the placeholder is not executable as-is.
+For simulator login checks, build with `CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-`.
+Firebase stores its session in Keychain, which requires the signed simulator app's
+application identifier entitlement. An unsigned simulator build can fail sign-in
+with `ERROR_KEYCHAIN_ERROR` and `SecItemAdd (-34018)`.
 Build/test results and limitations for this implementation are in `TASK1_VALIDATION.md`.
 
 ## Authentication acceptance checks (require configured Firebase)
