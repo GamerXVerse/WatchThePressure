@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>GuidanceEndpoint</key>
-    <string>$(WTP_GUIDANCE_ENDPOINT)</string>
+	<key>GuidanceEndpoint</key>
+	<string>$(WTP_GUIDANCE_ENDPOINT)</string>
 </dict>
 </plist>
